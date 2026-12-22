@@ -57,16 +57,5 @@ fetch("/search.json")
         ].focus();
       }
     });
-    const random = document.querySelector("[data-random]");
-    if (random) {
-      const pool = index.filter(
-        (a) =>
-          ["Articles", "DigitalOcean", "Entire"].includes(a.kind) &&
-          a.url !== location.pathname,
-      );
-      random.hidden = false;
-      random.onclick = () =>
-        location.assign(pool[Math.floor(Math.random() * pool.length)].url);
-    }
   })
   .catch(() => console.warn("Portfolio search is unavailable"));

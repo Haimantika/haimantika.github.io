@@ -519,5 +519,27 @@
       "url": "https://www.digitalocean.com/community/tutorials/deploy-apps-with-custom-domain",
       "publisher": "DigitalOcean"
     }
+  ],
+  "newsletter": [
+    {
+      "title": "Building an agent harness: What my weekend hackathon project taught me about wiring agents into real products",
+      "url": "https://newsletter.haimantika.com/p/building-an-agent-harness-what-my",
+      "publisher": "Newsletter"
+    },
+    {
+      "title": "How is AI changing our lives? Based on real conversations",
+      "url": "https://newsletter.haimantika.com/p/how-is-ai-changing-our-lives-based",
+      "publisher": "Newsletter"
+    },
+    {
+      "title": "They teach you how to get a job, but how do you keep one?",
+      "url": "https://newsletter.haimantika.com/p/they-teach-you-how-to-get-a-job-but",
+      "publisher": "Newsletter"
+    },
+    {
+      "title": "How do I build cool projects?",
+      "url": "https://newsletter.haimantika.com/p/how-do-i-build-cool-projects",
+      "publisher": "Newsletter"
+    }
   ]
 }

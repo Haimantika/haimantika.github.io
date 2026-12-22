@@ -95,10 +95,12 @@ const writingRows = writing
 const catalog = JSON.parse(read("public.json"));
 const publications = [
   ...new Map(
-    [...writing, ...catalog.entire, ...catalog.digitalocean].map((a) => [
-      a.url,
-      a,
-    ]),
+    [
+      ...writing,
+      ...catalog.newsletter,
+      ...catalog.entire,
+      ...catalog.digitalocean,
+    ].map((a) => [a.url, a]),
   ).values(),
 ];
 const pubRows = (items) =>
@@ -121,7 +123,7 @@ save("/speaker-bio.txt", p.speakerBio + "\n");
 const opening = {
   talks: speaker,
   projects: `<p class="muted">A few things I’ve built. <a href="#github">Recent GitHub activity ↓</a></p>`,
-  articles: `<div class="socials">${link(p.newsletter, "Get my newsletter")}<button hidden data-random>Random article ↗</button></div>
+  articles: `<div class="heading"><h2>Newsletter</h2>${link(p.newsletter, "All issues")}</div>${pubRows(catalog.newsletter)}
 <div class="heading"><h2>Entire</h2></div>${pubRows(catalog.entire)}
 <div class="heading"><h2>DigitalOcean</h2></div>${pubRows(catalog.digitalocean)}
 ${pubRows(writing.filter((a) => ![...catalog.entire, ...catalog.digitalocean].some((b) => a.url === b.url)))}
@@ -230,7 +232,8 @@ ${row("Book", "How to DevRel for Startups", p.book)}
 ${row("Talk", talk.title, talk.path)}
 <div class="heading"><h2>Selected writing</h2>${link("/articles/", "All articles")}</div>
 ${writingRows}
-<div class="heading"><h2>Latest from Entire</h2>${link(p.newsletter, "Newsletter")}</div>${pubRows(catalog.entire.filter((a) => !writing.some((w) => w.url === a.url)).slice(0, 2))}
+${pubRows(catalog.newsletter.slice(0, 1))}
+<div class="heading"><h2>Latest from Entire</h2></div>${pubRows(catalog.entire.filter((a) => !writing.some((w) => w.url === a.url)).slice(0, 2))}
 `,
   "ProfilePage",
 );

@@ -67,6 +67,6 @@ I joined Microsoft through a hacakthon after cold applying multiple times, it wa
 - I was in the Outlook/Exchange team and my job was to help Microsoft customers troubleshoot their problems, offer them a solution and empower them with knowledge.
 - Outside my work hours, I would collaborate with the Microsoft Power Platform developer advocacy team to write documentation, and help students build solutions.
 
+## Education
 
-
-
+MS studies at Georgia Tech
