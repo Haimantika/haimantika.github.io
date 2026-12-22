@@ -3,24 +3,25 @@ Title: Work
 type: list
 ---
 
+## Entire
+Developer Relations · Present
 
-On a mission to make "technology easy and accessible for everyone". Here's a summary of my work experiences so far.
+I work in developer relations at [Entire](https://entire.com/). I write about how developers use coding agents, from [why agents forget context](https://entire.com/blog/why-coding-agents-forget) to [running AI code evaluations on every push](https://entire.com/blog/how-to-run-custom-ai-code-evals-on-every-push-with-trails).
 
-----
+[Read my articles at Entire](https://entire.com/blog/authors/haimantika_mitra)
+
 ## DigitalOcean
-Senior Developer Advocate, Dec 2024–Present
+Senior Developer Advocate · Started December 2024
 
-[DigitalOcean](https://www.digitalocean.com/) is a cloud computing platform that offers web hosting, infrastructure services, and application development tools, with an integrated GenAI platform. From dreaming about tech in 2020 to enabling builders around the world, my focus at DigitalOcean is on helping developers ship with confidence.
-
-Working with DigitalOcean’s Developer Relations team, my work includes:
+At DigitalOcean, I helped developers build and deploy AI applications. My work included:
 
 - **Integrations & product positioning** — Built integrations such as the OpenClaw one-click droplet, positioning DigitalOcean as the cloud for scaling and building AI workflows.
-- **Demos & open source** — Building demos and open-source applications that show how to use DigitalOcean’s products effectively.
-- **Technical content** — Writing technical articles, tutorials, and other content to support developer education and product adoption.
-- **Video & education** — Creating high-quality technical videos that support developer education on DigitalOcean products.
-- **Community programs** — Helping build and scale community programs from the ground up, including the DO Wavemakers program and Hacktoberfest.
-- **Speaking & advocacy** — Speaking about AI, cloud, and general tech on Cloud Chats and other community platforms.
-- **Product launches** — Supporting product launches with open-source projects and educational content that highlight real-world use cases.
+- **Demos & open source** — Built demos and open-source applications that show how to use DigitalOcean’s products effectively.
+- **Technical content** — Wrote technical articles, tutorials, and other content to support developer education and product adoption.
+- **Video & education** — Created high-quality technical videos that support developer education on DigitalOcean products.
+- **Community programs** — Helped build and scale community programs from the ground up, including the DO Wavemakers program and Hacktoberfest.
+- **Speaking & advocacy** — Spoke about AI, cloud, and general tech on Cloud Chats and other community platforms.
+- **Product launches** — Supported product launches with open-source projects and educational content that highlight real-world use cases.
 - **Nomado** — Built [nomado.live](https://nomado.live), a GenAI-powered app using DigitalOcean’s GenAI Platform, App Platform, and Postgres. It’s used by people across the US, India, EU, UK, and Africa and showcases the full power of DigitalOcean’s GenAI platform in a single full-stack app.
 - **SaaS starter kit** — Worked on the SaaS starter kit to onboard users building with DigitalOcean; added features such as invoice generation with DigitalOcean Gradient and updated the UI.
 

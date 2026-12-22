@@ -3,6 +3,7 @@ import { parse } from "yaml";
 import { marked } from "marked";
 const read = (f) => readFileSync("content/" + f, "utf8"),
   p = parse(read("profile.yml")),
+  position = p.role + " at " + p.employer,
   base = "https://haimantika.com",
   name = "Haimantika Mitra",
   person = {
@@ -12,6 +13,7 @@ const read = (f) => readFileSync("content/" + f, "utf8"),
     url: base + "/",
     image: base + "/portrait.webp",
     jobTitle: p.role,
+    worksFor: { "@type": "Organization", name: p.employer, url: p.employerUrl },
     description: p.bio,
     sameAs: [p.github, p.linkedin, p.twitter, p.newsletter],
   };
@@ -43,7 +45,7 @@ const socials =
 function page(path, title, desc, body, type = "WebPage") {
   const url = base + path,
     home = path === "/",
-    full = home ? name + " | " + p.role : title + " | " + name;
+    full = home ? name + " | " + position : title + " | " + name;
   if (path != "/404.html") pages.push(url);
   const schema = {
     "@context": "https://schema.org",
@@ -147,7 +149,10 @@ for (const dir of ["projects", "talks", "articles"]) {
 page(
   "/work/",
   "Work",
-  name + "’s experience at DigitalOcean, Hashnode, Appwrite and Microsoft.",
+  name +
+    "’s experience at " +
+    p.employer +
+    ", DigitalOcean, Hashnode, Appwrite and Microsoft.",
   `<article><h1>Work</h1>${activity(posts.filter((a) => a.category === "work"))}` +
     load("work", "_index.md").body +
     "</article>",
@@ -176,9 +181,9 @@ page(
 page(
   "/",
   name,
-  name + " is a " + p.role + ". " + p.bio,
+  name + " works in " + position + ". " + p.bio,
   `
-<div class="intro"><img src="/portrait.webp" width="82" height="82" alt=""><div><h1>Haimantika Mitra</h1><p>${esc(p.role)}</p></div></div>
+<div class="intro"><img src="/portrait.webp" width="82" height="82" alt=""><div><h1>Haimantika Mitra</h1><p>${esc(p.role)} at <a href="${esc(p.employerUrl)}">${esc(p.employer)}</a></p></div></div>
 <p class="bio">${esc(p.bio)}</p><div class="socials">${socials}${link("/contact/", "Contact")}</div>
 ${posts.length ? `<div class="heading"><h2>Latest</h2>${link("/activity/", "All activity")}</div>${activity(posts.slice(0, 3))}` : ""}
 <div class="heading"><h2>Selected work</h2></div>

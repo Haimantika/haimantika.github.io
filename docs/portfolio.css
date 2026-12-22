@@ -263,3 +263,6 @@ pre {
     margin-bottom: 12px;
   }
 }
+.intro p a {
+  color: #eee;
+}
