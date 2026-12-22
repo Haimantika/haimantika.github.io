@@ -40,3 +40,21 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 Visit http://127.0.0.1:8000/ and rebuild after edits. For manual main /docs publishing, commit regenerated docs alongside content changes and omit the Pages workflow. The stylesheet and portrait live directly in docs. The templates and structured data live in build.mjs.
+
+## Automatic social updates
+
+After deploying with GitHub Actions, use **Settings → Secrets and variables → Actions**. Never put tokens in content files. Configure either or both sources.
+
+- **X** — Set secret `X_BEARER_TOKEN` for an app with [user posts access](https://docs.x.com/x-api/posts/timelines/introduction). The account is HaimantikaM. Check your API billing limits before enabling. Each run looks up the public account and requests up to 100 recent posts excluding replies and reposts.
+- **LinkedIn** — With approved [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api) access including r_member_social, set secrets `LINKEDIN_TOKEN` (member access token) and `LINKEDIN_PERSON_URN` (urn:li:person:YOUR_ID). Set repository variable `LINKEDIN_VERSION` to a supported YYYYMM version. Renew expiring credentials and update versions. The importer requests the latest 50 posts and checks ownership, public visibility and publication status.
+- **LinkedIn alternative** — If your publishing tool exports published posts, configure a trusted HTTPS JSON endpoint as secret `LINKEDIN_FEED_URL`. This overrides the direct LinkedIn API. The tool must supply an array in this format, including accurate visibility and authorship. This only covers posts exported by the tool.
+
+```json
+[{"author":"haimantika-mitra","public":true,"date":"2026-01-01T12:00:00Z","text":"I spoke at Demo Day","url":"https://www.linkedin.com/posts/example"}]
+```
+
+Run **Actions → Portfolio → Run workflow** on main. Inspect sync logs and /activity/. The scheduled run checks every six hours. Actions must be allowed to commit content/social.json to main. Check branch protections before enabling. A failed source produces a workflow failure notice while the other source can still publish. Missing credentials disable that source.
+
+The homepage displays the latest three matches. Category pages show imported excerpts linked to the original posts. Rules in sync.mjs recognize common announcements. They can miss activity or misclassify posts. Use #talk, #article, #project or #portfolio for explicit signals and #noportfolio to exclude before import. For duplicate detection the importer compares URLs and matching excerpts within seven days. This is a recent-post importer, not a historical archive.
+
+Excerpts are committed to public Git history. Source edits, deletions and changes in visibility do not propagate. To unpublish an entry, keep its URL, replace its title with an empty string and add "hidden": true in content/social.json. This removes the published entry after redeployment but does not erase past commits.

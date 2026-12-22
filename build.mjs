@@ -60,7 +60,7 @@ function page(path, title, desc, body, type = "WebPage") {
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${person.image}"><meta property="og:url" content="${url}"><meta property="og:type" content="${type === "Article" ? "article" : "website"}">
 <link rel="icon" href="/images/favicon.png"><link rel="stylesheet" href="/portfolio.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="logo" href="/" aria-label="Haimantika Mitra home">hm<i>.</i></a><nav>${Object.entries(
+<body><a class="skip" href="#main">Skip to content</a><header><a class="logo" href="/" aria-label="Haimantika Mitra home">hm.</a><nav>${Object.entries(
       sections,
     )
       .map(
@@ -68,7 +68,7 @@ function page(path, title, desc, body, type = "WebPage") {
           `<a href="/${k}/" ${path.startsWith("/" + k + "/") ? 'aria-current="true"' : ""}>${v}</a>`,
       )
       .join("")}</nav>${link(p.newsletter, "Newsletter", "pill")}</header>
-<main id="main">${body}</main><footer><b>${name}</b><a href="/contact/">Contact</a>${socials}</footer></body></html>`,
+<main id="main">${body}</main><footer><b>${name}</b>${home ? link(p.newsletter, "Newsletter") : link("/contact/", "Contact")}</footer></body></html>`,
   );
 }
 function load(dir, file) {
@@ -83,6 +83,7 @@ function load(dir, file) {
     body: marked.parse(body),
   };
 }
+const posts = JSON.parse(read("social.json")).filter((a) => !a.hidden);
 const groups = {};
 for (const dir of ["projects", "talks", "articles"]) {
   const items = (groups[dir] = readdirSync("content/" + dir)
@@ -132,7 +133,7 @@ for (const dir of ["projects", "talks", "articles"]) {
         .map((a) => a.title)
         .join(" and ") +
       ".",
-    `<h1>${label}</h1>${items.map((a) => `<section>${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="">` : ""}<div><small>${esc(a.dateMonthYear || a.date || "")}</small><h2>${link(a.path, a.title)}</h2><p>${esc(a.description)}</p>${actions(a)}</div></section>`).join("")}`,
+    `<h1>${label}</h1>${activity(posts.filter((a) => a.category === dir))}${items.map((a) => `<section>${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="">` : ""}<div><small>${esc(a.dateMonthYear || a.date || "")}</small><h2>${link(a.path, a.title)}</h2><p>${esc(a.description)}</p>${actions(a)}</div></section>`).join("")}`,
     "CollectionPage",
   );
   const feed = `<rss version="2.0"><channel><title>${name} — ${label}</title><link>${base}/${dir}/</link><description>${label}</description>${items.map((a) => `<item><title>${esc(a.title)}</title><link>${base + a.path}</link><guid>${base + a.path}</guid><description>${esc(a.description)}</description></item>`).join("")}</channel></rss>`;
@@ -143,7 +144,9 @@ page(
   "/work/",
   "Work",
   name + "’s experience at DigitalOcean, Hashnode, Appwrite and Microsoft.",
-  "<article><h1>Work</h1>" + load("work", "_index.md").body + "</article>",
+  `<article><h1>Work</h1>${activity(posts.filter((a) => a.category === "work"))}` +
+    load("work", "_index.md").body +
+    "</article>",
 );
 page(
   "/404.html",
@@ -153,19 +156,33 @@ page(
 );
 const project = groups.projects.find((a) => a.slug === p.project),
   talk = groups.talks.find((a) => a.slug === p.talk);
-const card = (kind, title, url, art) =>
-  `<a class="card" href="${url}"><small>${kind}</small><span aria-hidden="true">${url.startsWith("/") ? "→" : "↗"}</span><svg aria-hidden="true" viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art}</svg><h3>${esc(title)}</h3></a>`;
+function row(label, title, path) {
+  return `<a class="row" href="${esc(path)}"><small>${esc(label)}</small><strong>${esc(title)}</strong><span aria-hidden="true">${path.startsWith("/") ? "→" : "↗"}</span></a>`;
+}
+function activity(entries) {
+  return entries.map((a) => row(a.date.slice(0, 10), a.title, a.url)).join("");
+}
+page(
+  "/activity/",
+  "Activity",
+  "Professional updates from Haimantika Mitra on X and LinkedIn.",
+  `<h1>Activity</h1>${activity(posts) || "<p>No imported posts yet.</p>"}`,
+  "CollectionPage",
+);
 page(
   "/",
   name,
   name + " is a " + p.role + ". " + p.bio,
-  `<div class="hero"><div><small><em></em>${esc(p.role)}</small><h1>Haimantika<br>Mitra<i>.</i></h1><p>${esc(p.bio)}</p><div class="links">${link("/projects/", "View projects", "pill dark")}${link(p.linkedin, "LinkedIn")}${link(p.github, "GitHub")}</div></div>
-<div class="photo"><img src="/portrait.webp" alt="Haimantika Mitra" width="960" height="960"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 1V99M1 50H99M15 15L85 85M15 85L85 15" stroke="currentColor" stroke-width="11"/></svg></div></div>
-<h2 class="selected">Selected work</h2><div class="cards">
-${card("Project", project.title, project.path, '<path stroke-dasharray="4 7" d="M6 85Q65 123 62 83C60 52 12 77 85 90"/><path fill="white" d="M38 48L149 11 108 105 86 71 74 91 72 59Z"/><path d="M72 59L149 11 86 71 74 91Z" fill="currentColor"/>')}
-${card("Ebook", "How to DevRel for Startups", p.book, '<g transform="rotate(-14 90 60)"><path fill="currentColor" d="M26 22Q56 13 90 32Q124 13 154 22V101Q120 94 90 111Q60 94 26 101Z"/><path fill="white" d="M32 12Q66 7 90 25Q119 7 148 12V91Q120 85 90 103Q62 85 32 91Z"/><path d="M90 25V103M45 33L74 41M45 46L74 54M45 59L65 65M109 49L135 42M122 32V60M112 39L132 54M112 58L132 34"/></g>')}
-${card("Talk", talk.title, talk.path, '<g transform="rotate(30 90 60)"><rect x="68" y="5" width="44" height="70" rx="22" fill="white"/><path d="M56 46V52A34 34 0 0 0 124 52V46M90 86V108M68 109H112M69 26H82M69 36H82M69 46H82M98 26H111M98 36H111M98 46H111"/></g><path d="M143 17L156 6M148 32L167 30M146 46L160 53"/>')}
-</div><article><h2>What do I write about?</h2><p>I write about working in developer relations, from sending a first cold email to building developer communities. I also wrote ${link(p.book, "How to DevRel for Startups")}.</p>${link("/articles/", "Read my articles")}</article>`,
+  `
+<div class="intro"><img src="/portrait.webp" width="82" height="82" alt=""><div><h1>Haimantika Mitra</h1><p>${esc(p.role)}</p></div></div>
+<p class="bio">${esc(p.bio)}</p><div class="socials">${socials}${link("/contact/", "Contact")}</div>
+${posts.length ? `<div class="heading"><h2>Latest</h2>${link("/activity/", "All activity")}</div>${activity(posts.slice(0, 3))}` : ""}
+<div class="heading"><h2>Selected work</h2></div>
+${row("Project", project.title, project.path)}
+${row("Book", "How to DevRel for Startups", p.book)}
+${row("Talk", talk.title, talk.path)}
+${row("Article", "What is DevRel?", "/articles/article1/")}
+`,
   "ProfilePage",
 );
 page(

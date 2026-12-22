@@ -4,23 +4,68 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
 permissions:
   contents: read
 jobs:
-  build:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.persist.outputs.changed }}
+      failed: ${{ steps.import.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - id: import
+        continue-on-error: true
+        run: node sync.mjs
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          LINKEDIN_FEED_URL: ${{ secrets.LINKEDIN_FEED_URL }}
+      - id: persist
+        run: |
+          if ! git diff --quiet -- content/social.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/social.json
+            git commit -m "Import portfolio updates"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+  notify:
+    needs: sync
+    if: needs.sync.outputs.failed == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Check social API access in the sync log" && exit 1
+  build:
+    needs: sync
+    if: always() && !cancelled() && (github.event_name != 'schedule' || needs.sync.outputs.changed == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: npm ci
+      - run: node --test sync.test.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: always() && needs.build.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
