@@ -11,5 +11,5 @@ project: ai-plank
 talk: talk10
 resume: https://drive.google.com/file/d/1s3QKLAbVIwtNL7kxwrafNVUClFEIsN9S/view?usp=sharing
 contact: https://linktr.ee/haimantika
-story: I grew up in Siliguri, India. In 2020, I found a developer community while learning to code on the computer I shared with my sister. That led me to speak at Microsoft Build and eventually to work in developer relations. Away from the keyboard, I love travelling and gardening.
+story: At Entire, I write about how coding agents keep track of context and how to run AI code evaluations on every push. At DigitalOcean, I explored GPU inference costs and what slows down the first token in an LLM response. I also built a macOS app that uses MediaPipe Pose to spot changes in plank form and give spoken feedback in real time.
 speakerBio: Haimantika Mitra works in developer relations at Entire. She builds AI tools and writes about coding agents, cloud infrastructure and developer experience. She has spoken at Microsoft Build, DevRelCon Yokohama and HugoConf.
