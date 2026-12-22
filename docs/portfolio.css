@@ -266,3 +266,103 @@ pre {
 .intro p a {
   color: #eee;
 }
+button,
+summary {
+  font: inherit;
+  color: #bcbcbc;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:hover,
+summary:hover,
+.muted a:hover {
+  color: white;
+}
+kbd {
+  border: 1px solid #444;
+  border-radius: 5px;
+  font: 12px inherit;
+  padding: 3px 5px;
+  margin-left: 5px;
+}
+dialog {
+  width: min(92%, 580px);
+  background: #131313;
+  border: 1px solid #444;
+  color: #eee;
+  padding: 0;
+  border-radius: 16px;
+}
+dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(4px);
+}
+.bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #333;
+  padding: 18px;
+}
+.bar button {
+  font-size: 14px;
+}
+input {
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: white;
+}
+#results {
+  padding: 12px;
+  max-height: 55dvh;
+  overflow: auto;
+}
+#results a {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 12px;
+  gap: 10px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+#results a:hover,
+#results a:focus {
+  background: #282828;
+  text-decoration: none;
+}
+details {
+  margin: 20px 0;
+  color: #c6c6c6;
+}
+summary {
+  font-size: 14px;
+}
+.stats {
+  display: block;
+  margin: 10px 0;
+}
+.muted {
+  color: #bbb;
+}
+.muted a {
+  text-decoration: underline;
+}
+footer b {
+  margin-right: auto;
+}
+@media (max-width: 500px) {
+  #results a {
+    display: block;
+  }
+  #results small {
+    display: block;
+  }
+  .socials {
+    gap: 10px 15px;
+  }
+}

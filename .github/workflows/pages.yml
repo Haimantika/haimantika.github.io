@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci
+      - run: node refresh.mjs
       - id: import
         continue-on-error: true
         run: node sync.mjs
@@ -33,10 +35,10 @@ jobs:
           LINKEDIN_FEED_URL: ${{ secrets.LINKEDIN_FEED_URL }}
       - id: persist
         run: |
-          if ! git diff --quiet -- content/social.json; then
+          if ! git diff --quiet -- content/social.json content/public.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content/social.json
+            git add content/social.json content/public.json
             git commit -m "Import portfolio updates"
             git push origin HEAD:main
             echo "changed=true" >> "$GITHUB_OUTPUT"

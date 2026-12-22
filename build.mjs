@@ -61,7 +61,7 @@ function page(path, title, desc, body, type = "WebPage") {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${person.image}"><meta property="og:url" content="${url}"><meta property="og:type" content="${type === "Article" ? "article" : "website"}">
-<link rel="icon" href="/images/favicon.png"><link rel="stylesheet" href="/portfolio.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script></head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2"><script defer src="/search.js"></script><link rel="stylesheet" href="/portfolio.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="logo" href="/" aria-label="Haimantika Mitra home">hm.</a><nav>${Object.entries(
       sections,
     )
@@ -69,8 +69,10 @@ function page(path, title, desc, body, type = "WebPage") {
         ([k, v]) =>
           `<a href="/${k}/" ${path.startsWith("/" + k + "/") ? 'aria-current="true"' : ""}>${v}</a>`,
       )
-      .join("")}</nav>${link(p.newsletter, "Newsletter", "pill")}</header>
-<main id="main">${body}</main><footer><b>${name}</b>${home ? link(p.newsletter, "Newsletter") : link("/contact/", "Contact")}</footer></body></html>`,
+      .join(
+        "",
+      )}</nav><button data-open hidden>Search <kbd>⌘ K</kbd></button></header>
+<dialog aria-label="Search portfolio"><div class="bar"><input type="search" aria-label="Search" placeholder="Search projects, articles, talks…"><button data-close>Close</button></div><div id="results"></div></dialog><main id="main">${body}</main><footer><b>${name}</b><a href="/now/">Now</a>${home ? link(p.newsletter, "Newsletter") : link("/contact/", "Contact")}</footer></body></html>`,
   );
 }
 function load(dir, file) {
@@ -90,6 +92,42 @@ const writing = parse(read("writing.yml"));
 const writingRows = writing
   .map((a) => row(a.publisher, a.title, a.url))
   .join("");
+const catalog = JSON.parse(read("public.json"));
+const publications = [
+  ...new Map(
+    [...writing, ...catalog.entire, ...catalog.digitalocean].map((a) => [
+      a.url,
+      a,
+    ]),
+  ).values(),
+];
+const pubRows = (items) =>
+  items.map((a) => row(a.publisher, a.title, a.url)).join("");
+const repos = catalog.github;
+const repoRows = (items) =>
+  items
+    .map((a) => row(a.language || "GitHub", a.title + " · ☆ " + a.stars, a.url))
+    .join("");
+function stats(a) {
+  const r = repos.find((r) => [a.codeUrl, a.tryUrl].includes(r.url));
+  return r
+    ? `<small class="stats">${esc(r.language || "GitHub")} · ☆ ${r.stars} stars · Updated ${r.date}</small>`
+    : "";
+}
+const speaker = `<p class="bio">I speak about AI applications, open source and building developer communities.</p>
+<div class="socials">${link(p.linkedin, "Invite me to speak")}<a href="/portrait.webp" download="Haimantika-Mitra.webp">Download headshot ↓</a></div>
+<details><summary>Speaker bio</summary><p>${esc(p.speakerBio)}</p><a href="/speaker-bio.txt" download>Download bio ↓</a></details><div class="heading"><h2>Recordings</h2></div>`;
+save("/speaker-bio.txt", p.speakerBio + "\n");
+const opening = {
+  talks: speaker,
+  projects: `<p class="muted">A few things I’ve built. <a href="#github">Recent GitHub activity ↓</a></p>`,
+  articles: `<div class="socials">${link(p.newsletter, "Get my newsletter")}<button hidden data-random>Random article ↗</button></div>
+<div class="heading"><h2>Entire</h2></div>${pubRows(catalog.entire)}
+<div class="heading"><h2>DigitalOcean</h2></div>${pubRows(catalog.digitalocean)}
+${pubRows(writing.filter((a) => ![...catalog.entire, ...catalog.digitalocean].some((b) => a.url === b.url)))}
+<div class="heading"><h2>Personal essays</h2></div>`,
+};
+const githubBlock = `<div id="github" class="heading"><h2>Recently updated</h2>${link(p.github, "GitHub")}</div>${repoRows(repos.slice(0, 5))}`;
 const groups = {};
 for (const dir of ["projects", "talks", "articles"]) {
   const items = (groups[dir] = readdirSync("content/" + dir)
@@ -124,7 +162,7 @@ for (const dir of ["projects", "talks", "articles"]) {
       a.path,
       a.title,
       a.description,
-      `<article><a href="/${dir}/">← All ${label.toLowerCase()}</a><h1>${esc(a.title)}</h1>${esc(a.dateMonthYear || a.date || "")}${a.image ? `<img src="${esc(a.image)}" alt="">` : ""}${dir === "articles" ? "" : "<p>" + esc(a.description) + "</p>"}${actions(a)}${a.body}</article>`,
+      `<article><a href="/${dir}/">← All ${label.toLowerCase()}</a><h1>${esc(a.title)}</h1>${esc(a.dateMonthYear || a.date || "")}${a.image ? `<img src="${esc(a.image)}" alt="">` : ""}${dir === "articles" ? "" : "<p>" + esc(a.description) + "</p>"}${stats(a)}${actions(a)}${a.body}</article>`,
       dir === "articles" ? "Article" : "WebPage",
     );
   page(
@@ -139,7 +177,7 @@ for (const dir of ["projects", "talks", "articles"]) {
         .map((a) => a.title)
         .join(" and ") +
       ".",
-    `<h1>${label}</h1>${dir === "articles" ? writingRows : ""}${activity(posts.filter((a) => a.category === dir))}${items.map((a) => `<section>${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="">` : ""}<div><small>${esc(a.dateMonthYear || a.date || "")}</small><h2>${link(a.path, a.title)}</h2><p>${esc(a.description)}</p>${actions(a)}</div></section>`).join("")}`,
+    `<h1>${label}</h1>${opening[dir]}${activity(posts.filter((a) => a.category === dir))}${items.map((a) => `<section>${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="">` : ""}<div><small>${esc(a.dateMonthYear || a.date || "")}</small><h2>${link(a.path, a.title)}</h2><p>${esc(a.description)}</p>${stats(a)}${actions(a)}</div></section>`).join("")}${dir === "projects" ? githubBlock : ""}`,
     "CollectionPage",
   );
   const feed = `<rss version="2.0"><channel><title>${name} — ${label}</title><link>${base}/${dir}/</link><description>${label}</description>${items.map((a) => `<item><title>${esc(a.title)}</title><link>${base + a.path}</link><guid>${base + a.path}</guid><description>${esc(a.description)}</description></item>`).join("")}</channel></rss>`;
@@ -184,17 +222,59 @@ page(
   name + " works in " + position + ". " + p.bio,
   `
 <div class="intro"><img src="/portrait.webp" width="82" height="82" alt=""><div><h1>Haimantika Mitra</h1><p>${esc(p.role)} at <a href="${esc(p.employerUrl)}">${esc(p.employer)}</a></p></div></div>
-<p class="bio">${esc(p.bio)}</p><div class="socials">${socials}${link("/contact/", "Contact")}</div>
+<p class="bio">${esc(p.bio)}</p><details><summary>More about me</summary><p>${esc(p.story)}</p>${link("/work/", "Work history")}</details><div class="socials">${socials}${link("/now/", "Now")}${link("/contact/", "Contact")}</div>
 ${posts.length ? `<div class="heading"><h2>Latest</h2>${link("/activity/", "All activity")}</div>${activity(posts.slice(0, 3))}` : ""}
-<div class="heading"><h2>Selected work</h2></div>
+<div class="heading"><h2>Selected work</h2>${link("/projects/", "All projects")}</div>
 ${row("Project", project.title, project.tryUrl || project.path)}
 ${row("Book", "How to DevRel for Startups", p.book)}
 ${row("Talk", talk.title, talk.path)}
 <div class="heading"><h2>Selected writing</h2>${link("/articles/", "All articles")}</div>
 ${writingRows}
+<div class="heading"><h2>Latest from Entire</h2>${link(p.newsletter, "Newsletter")}</div>${pubRows(catalog.entire.filter((a) => !writing.some((w) => w.url === a.url)).slice(0, 2))}
 `,
   "ProfilePage",
 );
+page(
+  "/now/",
+  "Now",
+  "What Haimantika Mitra is working on.",
+  `<h1>Now</h1><p class="bio">I work in ${esc(p.role)} at ${esc(p.employer)}, where I write about the tools people use to build software with coding agents.</p>
+<div class="heading"><h2>Latest writing</h2>${link("/articles/", "All articles")}</div>${pubRows(catalog.entire.slice(0, 3))}
+${githubBlock}${posts.length ? "<h2>Updates</h2>" + activity(posts.slice(0, 3)) : ""}`,
+);
+const search = [
+  ...Object.entries({ ...sections, now: "Now", contact: "Contact" }).map(
+    ([slug, title]) => ({
+      title,
+      url: "/" + slug + "/",
+      kind: "Page",
+      terms:
+        slug === "work"
+          ? "Entire DigitalOcean Microsoft Hashnode Appwrite"
+          : slug === "talks"
+            ? "invite speaker headshot bio"
+            : "",
+    }),
+  ),
+  ...Object.entries(groups).flatMap(([k, items]) =>
+    items.map((a) => ({
+      title: a.title,
+      url: a.path,
+      kind: sections[k],
+      terms: a.description,
+    })),
+  ),
+  ...publications.map((a) => ({ ...a, kind: a.publisher })),
+  ...repos.map((a) => ({
+    title: a.title,
+    url: a.url,
+    kind: "GitHub",
+    terms: a.language,
+  })),
+  ...posts.map((a) => ({ title: a.title, url: a.url, kind: a.category })),
+  { title: "How to DevRel for Startups", url: p.book, kind: "Book" },
+];
+save("/search.json", JSON.stringify(search));
 page(
   "/contact/",
   "Contact",

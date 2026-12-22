@@ -60,3 +60,9 @@ The homepage displays the latest three matches. Category pages show imported exc
 Excerpts are committed to public Git history. Source edits, deletions and changes in visibility do not propagate. To unpublish an entry, keep its URL, replace its title with an empty string and add "hidden": true in content/social.json. This removes the published entry after redeployment but does not erase past commits.
 
 Edit `content/writing.yml` to update the publisher links on the homepage and Articles page. The featured project uses the tryUrl in its Markdown file when available.
+
+## Public profile refresh
+
+Every six hours the sync job also runs `node refresh.mjs` with Chrome installed. It updates content/public.json from public GitHub repositories (excluding forks, archives and profile sites), Entire author posts and DigitalOcean tutorials. No social token is required for these sources. Check workflow warnings if a publisher changes its layout or blocks automated requests. The last successful data for each unavailable source is retained. Run `npm run build` after a local refresh. Selected links stay in content/writing.yml.
+
+Edit story and speakerBio in content/profile.yml for the expanded introduction and downloadable speaker kit. The /now/ page, project stats and search index come from the same data as the main pages. Search opens with Ctrl+K, Cmd+K or the header button.

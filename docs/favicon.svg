@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="hm.">
+<rect width="64" height="64" rx="14" fill="#090909"/>
+<path d="M9 17V46M9 34Q9 26 15 26T21 34V46M29 23V46M29 33Q29 26 34 26T39 33V46M39 33Q39 26 44 26T49 33V46" stroke="white" stroke-width="5" fill="none"/>
+<circle cx="56" cy="43" r="3" fill="white"/></svg>
