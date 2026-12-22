@@ -58,3 +58,5 @@ Run **Actions → Portfolio → Run workflow** on main. Inspect sync logs and /a
 The homepage displays the latest three matches. Category pages show imported excerpts linked to the original posts. Rules in sync.mjs recognize common announcements. They can miss activity or misclassify posts. Use #talk, #article, #project or #portfolio for explicit signals and #noportfolio to exclude before import. For duplicate detection the importer compares URLs and matching excerpts within seven days. This is a recent-post importer, not a historical archive.
 
 Excerpts are committed to public Git history. Source edits, deletions and changes in visibility do not propagate. To unpublish an entry, keep its URL, replace its title with an empty string and add "hidden": true in content/social.json. This removes the published entry after redeployment but does not erase past commits.
+
+Edit `content/writing.yml` to update the publisher links on the homepage and Articles page. The featured project uses the tryUrl in its Markdown file when available.

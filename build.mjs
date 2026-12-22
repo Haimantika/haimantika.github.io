@@ -84,6 +84,10 @@ function load(dir, file) {
   };
 }
 const posts = JSON.parse(read("social.json")).filter((a) => !a.hidden);
+const writing = parse(read("writing.yml"));
+const writingRows = writing
+  .map((a) => row(a.publisher, a.title, a.url))
+  .join("");
 const groups = {};
 for (const dir of ["projects", "talks", "articles"]) {
   const items = (groups[dir] = readdirSync("content/" + dir)
@@ -128,12 +132,12 @@ for (const dir of ["projects", "talks", "articles"]) {
       " by " +
       name +
       ". " +
-      items
+      (dir === "articles" ? writing : items)
         .slice(0, 2)
         .map((a) => a.title)
         .join(" and ") +
       ".",
-    `<h1>${label}</h1>${activity(posts.filter((a) => a.category === dir))}${items.map((a) => `<section>${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="">` : ""}<div><small>${esc(a.dateMonthYear || a.date || "")}</small><h2>${link(a.path, a.title)}</h2><p>${esc(a.description)}</p>${actions(a)}</div></section>`).join("")}`,
+    `<h1>${label}</h1>${dir === "articles" ? writingRows : ""}${activity(posts.filter((a) => a.category === dir))}${items.map((a) => `<section>${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="">` : ""}<div><small>${esc(a.dateMonthYear || a.date || "")}</small><h2>${link(a.path, a.title)}</h2><p>${esc(a.description)}</p>${actions(a)}</div></section>`).join("")}`,
     "CollectionPage",
   );
   const feed = `<rss version="2.0"><channel><title>${name} — ${label}</title><link>${base}/${dir}/</link><description>${label}</description>${items.map((a) => `<item><title>${esc(a.title)}</title><link>${base + a.path}</link><guid>${base + a.path}</guid><description>${esc(a.description)}</description></item>`).join("")}</channel></rss>`;
@@ -178,10 +182,11 @@ page(
 <p class="bio">${esc(p.bio)}</p><div class="socials">${socials}${link("/contact/", "Contact")}</div>
 ${posts.length ? `<div class="heading"><h2>Latest</h2>${link("/activity/", "All activity")}</div>${activity(posts.slice(0, 3))}` : ""}
 <div class="heading"><h2>Selected work</h2></div>
-${row("Project", project.title, project.path)}
+${row("Project", project.title, project.tryUrl || project.path)}
 ${row("Book", "How to DevRel for Startups", p.book)}
 ${row("Talk", talk.title, talk.path)}
-${row("Article", "What is DevRel?", "/articles/article1/")}
+<div class="heading"><h2>Selected writing</h2>${link("/articles/", "All articles")}</div>
+${writingRows}
 `,
   "ProfilePage",
 );
