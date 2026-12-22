@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haimantika.com/sitemap.xml

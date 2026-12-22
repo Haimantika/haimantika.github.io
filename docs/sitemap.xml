@@ -1,78 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://haimantika.github.io/articles/</loc>
-    <lastmod>2024-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk7/</loc>
-    <lastmod>2024-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://haimantika.github.io/articles/article4/</loc>
-    <lastmod>2024-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://haimantika.github.io/</loc>
-    <lastmod>2024-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/</loc>
-    <lastmod>2024-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://haimantika.github.io/testimonials/test1/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/ai-plank/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/ai-reviewer-github-action/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/csharpcornerconf/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/hugoconf/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk6/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/categories/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/create-intro-card/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/devrelcontokyo/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk9/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/articles/article3/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/github-action-ml-models/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/github-roast/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/github-stats-tool/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk5/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/introduction-npm-package/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk4/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/codeland/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/datawit/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/nomado/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/projects/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk8/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/tags/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/testimonials/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/articles/article2/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/articles/article/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/articles/article1/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/talks/talk10/</loc>
-  </url><url>
-    <loc>https://haimantika.github.io/work/</loc>
-  </url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://haimantika.com/projects/nomado/</loc></url>
+<url><loc>https://haimantika.com/projects/introduction-npm-package/</loc></url>
+<url><loc>https://haimantika.com/projects/github-stats-tool/</loc></url>
+<url><loc>https://haimantika.com/projects/github-roast/</loc></url>
+<url><loc>https://haimantika.com/projects/github-action-ml-models/</loc></url>
+<url><loc>https://haimantika.com/projects/create-intro-card/</loc></url>
+<url><loc>https://haimantika.com/projects/ai-reviewer-github-action/</loc></url>
+<url><loc>https://haimantika.com/projects/ai-plank/</loc></url>
+<url><loc>https://haimantika.com/projects/</loc></url>
+<url><loc>https://haimantika.com/talks/talk9/</loc></url>
+<url><loc>https://haimantika.com/talks/talk10/</loc></url>
+<url><loc>https://haimantika.com/talks/talk7/</loc></url>
+<url><loc>https://haimantika.com/talks/talk8/</loc></url>
+<url><loc>https://haimantika.com/talks/talk6/</loc></url>
+<url><loc>https://haimantika.com/talks/talk5/</loc></url>
+<url><loc>https://haimantika.com/talks/datawit/</loc></url>
+<url><loc>https://haimantika.com/talks/devrelcontokyo/</loc></url>
+<url><loc>https://haimantika.com/talks/csharpcornerconf/</loc></url>
+<url><loc>https://haimantika.com/talks/hugoconf/</loc></url>
+<url><loc>https://haimantika.com/talks/codeland/</loc></url>
+<url><loc>https://haimantika.com/talks/talk4/</loc></url>
+<url><loc>https://haimantika.com/talks/</loc></url>
+<url><loc>https://haimantika.com/articles/article4/</loc></url>
+<url><loc>https://haimantika.com/articles/article3/</loc></url>
+<url><loc>https://haimantika.com/articles/article2/</loc></url>
+<url><loc>https://haimantika.com/articles/article1/</loc></url>
+<url><loc>https://haimantika.com/articles/article/</loc></url>
+<url><loc>https://haimantika.com/articles/</loc></url>
+<url><loc>https://haimantika.com/work/</loc></url>
+<url><loc>https://haimantika.com/</loc></url>
+<url><loc>https://haimantika.com/contact/</loc></url></urlset>

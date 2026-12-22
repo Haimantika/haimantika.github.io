@@ -1,28 +1,42 @@
-# haimantika.github.io
-Portfolio of myself, that includes my social media links, talks, and other information.
+# Haimantika’s portfolio
 
-## Run locally
+## Publish the redesign
 
-1. **Install [Hugo](https://gohugo.io/installation/)** (extended version recommended).
+The repository still serves a static site from docs with haimantika.com in docs/CNAME. The new builder uses Node and Markdown. The old Hugo theme and config are retained for reference. Running Hugo will overwrite the new site.
 
-2. From the repo root, start the dev server (content lives in the theme):
+1. Review the profile, current employer and dates in content/work/_index.md, résumé link, and featured items. The biography is based on the existing site.
+2. Push the local branch with `git push -u origin codex/portfolio` and open a pull request into main. Check the Portfolio build and review the diff. The first build is already included in docs.
+3. Merge when ready. If Pages currently serves main /docs, that merge can put the redesign live immediately. To automate future edits, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. Run **Actions → Portfolio → Run workflow** on main if the first deployment failed before the switch. Keep the custom domain and DNS unchanged.
+4. Check the homepage, /work/, /talks/page/2/, /sitemap.xml and HTTPS. Submit the sitemap in Search Console if available. To roll back the initial migration, revert the merge and restore the previous Pages source. For a later content mistake, revert that edit on main.
 
-   ```bash
-   hugo server --contentDir themes/charlolamode/content
-   ```
+## Update from GitHub
 
-3. Open **http://localhost:1313** in your browser. The site reloads when you change content, layouts, or config.
+Edit content/profile.yml for the homepage role, bio, links and featured filenames without .md. Edit content/work/_index.md for employment history. Use the pencil icon and commit to main or merge a pull request. With Actions enabled, each main update rebuilds the deployed site, including its metadata, feeds and sitemap. Generated HTML in the repository stays at the last manual build.
 
-## Deploy to production (GitHub Pages)
+For a new article choose **Add file → Create new file** and use a path like content/articles/my-post.md. Use lowercase letters, digits and hyphens. Keep filenames stable for old links. Paste this template and replace the sample values.
 
-**Do not run the server before pushing.** Use the build command only so that `docs/` is generated with the correct production URLs (no localhost).
+```md
+---
+title: "A guide to writing your first demo"
+description: "How I choose a use case and plan the live walkthrough."
+date: 2026-12-01
+---
 
-1. From the repo root, build the site (no `hugo server`):
+Write the article here in Markdown.
+```
 
-   ```bash
-   hugo --contentDir themes/charlolamode/content
-   ```
+For projects, copy content/projects/nomado.md and change the title, description, tryUrl and codeUrl. Omit unavailable links. For talks, copy content/talks/talk10.md and change dateMonthYear, link, title, description and optional image. Add images to docs/images and reference them as /images/filename.jpg. Quote YAML values containing a colon followed by a space. Only publish trusted Markdown because it can include HTML.
 
-2. Commit and push the updated `docs/` folder. GitHub Pages will serve the site from `docs/`.
+When retiring a page, remove its generated docs folder too and add a redirect to the map at the end of build.mjs. Update any featured filename first.
 
-To preview locally, use `hugo server ...` as above; that does not update the committed `docs/` and is only for local viewing.
+## Local preview or manual deployment
+
+Use Node 24 or newer and Python 3. Run from the repository root.
+
+```sh
+npm ci
+npm run build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Visit http://127.0.0.1:8000/ and rebuild after edits. For manual main /docs publishing, commit regenerated docs alongside content changes and omit the Pages workflow. The stylesheet and portrait live directly in docs. The templates and structured data live in build.mjs.

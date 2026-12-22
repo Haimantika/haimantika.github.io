@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "marked": "^18.4.4",
+    "yaml": "^2.9.1"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

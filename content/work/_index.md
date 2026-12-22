@@ -4,7 +4,6 @@ type: list
 ---
 
 
-######
 On a mission to make "technology easy and accessible for everyone". Here's a summary of my work experiences so far.
 
 ----
