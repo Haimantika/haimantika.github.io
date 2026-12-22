@@ -72,7 +72,7 @@ function page(path, title, desc, body, type = "WebPage") {
       .join(
         "",
       )}</nav><button data-open hidden>Search <kbd>⌘ K</kbd></button></header>
-<dialog aria-label="Search portfolio"><div class="bar"><input type="search" aria-label="Search" placeholder="Search projects, articles, talks…"><button data-close>Close</button></div><div id="results"></div></dialog><main id="main">${body}</main><footer><b>${name}</b><a href="/now/">Now</a>${home ? link(p.newsletter, "Newsletter") : link("/contact/", "Contact")}</footer></body></html>`,
+<dialog aria-label="Search portfolio"><div class="bar"><input type="search" aria-label="Search" placeholder="Search projects, articles, talks…"><button data-close>Close</button></div><div id="results"></div></dialog><main id="main">${body}</main><footer><b>${name}</b><a href="/now/">Now</a>${link(p.newsletter, "Newsletter")}</footer></body></html>`,
   );
 }
 function load(dir, file) {
@@ -224,7 +224,7 @@ page(
   name + " works in " + position + ". " + p.bio,
   `
 <div class="intro"><img src="/portrait.webp" width="82" height="82" alt=""><div><h1>Haimantika Mitra</h1><p>${esc(p.role)} at <a href="${esc(p.employerUrl)}">${esc(p.employer)}</a></p></div></div>
-<p class="bio">${esc(p.bio)}</p><details><summary>More about me</summary><p>${esc(p.story)}</p>${link("/work/", "Work history")}</details><div class="socials">${socials}${link("/now/", "Now")}${link("/contact/", "Contact")}</div>
+<p class="bio">${esc(p.bio)}</p><details><summary>More about me</summary><p>${esc(p.story)}</p>${link("/work/", "Work history")}</details><div class="socials">${socials}${link("/now/", "Now")}</div>
 ${posts.length ? `<div class="heading"><h2>Latest</h2>${link("/activity/", "All activity")}</div>${activity(posts.slice(0, 3))}` : ""}
 <div class="heading"><h2>Selected work</h2>${link("/projects/", "All projects")}</div>
 ${row("Project", project.title, project.tryUrl || project.path)}
@@ -246,19 +246,17 @@ page(
 ${githubBlock}${posts.length ? "<h2>Updates</h2>" + activity(posts.slice(0, 3)) : ""}`,
 );
 const search = [
-  ...Object.entries({ ...sections, now: "Now", contact: "Contact" }).map(
-    ([slug, title]) => ({
-      title,
-      url: "/" + slug + "/",
-      kind: "Page",
-      terms:
-        slug === "work"
-          ? "Entire DigitalOcean Microsoft Hashnode Appwrite"
-          : slug === "talks"
-            ? "invite speaker headshot bio"
-            : "",
-    }),
-  ),
+  ...Object.entries({ ...sections, now: "Now" }).map(([slug, title]) => ({
+    title,
+    url: "/" + slug + "/",
+    kind: "Page",
+    terms:
+      slug === "work"
+        ? "Entire DigitalOcean Microsoft Hashnode Appwrite"
+        : slug === "talks"
+          ? "invite speaker headshot bio"
+          : "",
+  })),
   ...Object.entries(groups).flatMap(([k, items]) =>
     items.map((a) => ({
       title: a.title,
@@ -278,12 +276,13 @@ const search = [
   { title: "How to DevRel for Startups", url: p.book, kind: "Book" },
 ];
 save("/search.json", JSON.stringify(search));
-page(
-  "/contact/",
-  "Contact",
-  "How to contact " + name + " for developer relations and speaking inquiries.",
-  `<article><h1>Contact</h1><p>For speaking or developer relations inquiries, message me on ${link(p.linkedin, "LinkedIn")}.</p><p>${link(p.resume, "View my résumé")}</p>${link(p.contact, "More ways to connect")}</article>`,
-);
+for (const path of ["/contact/index.html", "/contact/page/1/index.html"]) {
+  save(
+    path,
+    `<!doctype html><html lang="en"><title>Haimantika Mitra</title><link rel="canonical" href="${base}/"><meta http-equiv="refresh" content="0;url=/"><a href="/">Home</a></html>`,
+  );
+}
+save("/contact/index.xml", readFileSync("docs/index.xml", "utf8"));
 save(
   "/robots.txt",
   "User-agent: *\nAllow: /\nSitemap: " + base + "/sitemap.xml\n",
@@ -303,22 +302,16 @@ for (const [old, target] of Object.entries({
   testimonials: "work",
   "testimonials/test1": "work",
   ...Object.fromEntries(
-    [
-      "contact",
-      "articles",
-      "talks",
-      "work",
-      "categories",
-      "tags",
-      "testimonials",
-    ].map((k) => [
-      k + "/page/1",
-      k === "testimonials"
-        ? "work"
-        : ["tags", "categories"].includes(k)
-          ? "articles"
-          : k,
-    ]),
+    ["articles", "talks", "work", "categories", "tags", "testimonials"].map(
+      (k) => [
+        k + "/page/1",
+        k === "testimonials"
+          ? "work"
+          : ["tags", "categories"].includes(k)
+            ? "articles"
+            : k,
+      ],
+    ),
   ),
 })) {
   save(
